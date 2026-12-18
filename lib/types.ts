@@ -16,7 +16,7 @@ export interface StudentSummary {
   lastActive: number | null; topics: TopicStat[]; weak: TopicStat[]; source: Source;
 }
 export interface PlanItem { problem: CfProblem; url: string; kind: "upsolve" | "new"; topic: string }
-export interface TeamMember { handle: string; rating: number | null; topic: string }
+export interface TeamMember { handle: string; rating: number | null; topic: string; mastery: number | null }
 export interface Team { id: number; members: TeamMember[]; total: number; reason: string }
 
 export interface ClubResult {

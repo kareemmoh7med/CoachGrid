@@ -20,3 +20,10 @@ export async function request<T>(url: string, body?: unknown): Promise<T> {
   if (!res.ok) throw new Error(json.error ?? "حدث خطأ غير متوقع.");
   return json;
 }
+
+export const ANALYZED_KEY = "coachgrid:analyzed";
+export const CANONICAL_TOPICS = [
+  "math", "greedy", "dp", "graphs", "implementation", "data structures", "constructive algorithms", "brute force",
+  "binary search", "trees", "dfs and similar", "strings", "two pointers", "number theory", "shortest paths", "sortings",
+  "interactive", "*special",
+];

@@ -143,11 +143,15 @@ export function buildTeams(all: StudentSummary[]): { teams: Team[]; reserve: str
     const total = totalOf(g);
     const diff = total - avg;
     const members = g
-      .map((m, i) => ({ handle: m.handle, rating: m.rating, topic: cv.topics[i] || "غير محدد" }))
+      .map((m, i) => ({ handle: m.handle, rating: m.rating, topic: cv.topics[i] || "غير محدد", mastery: m.topics.find((t) => t.topic === cv.topics[i])?.mastery ?? null }))
       .sort((x, y) => (y.rating ?? 0) - (x.rating ?? 0));
-    const balance = diff === 0 ? "مطابق لمتوسط الفرق" : `${diff > 0 ? "+" : ""}${diff} عن متوسط الفرق (${avg})`;
-    const cov = cv.distinct === 3 ? "وكل عضو يغطي موضوعًا مختلفًا" : "وتغطية المواضيع جزئية لقلة بيانات بعض الأعضاء";
-    return { id: idx + 1, members, total, reason: `مجموع التصنيف ${total}، ${balance}، ${cov}.` };
+    const scored = members.filter((m) => m.mastery !== null).sort((x, y) => (y.mastery ?? 0) - (x.mastery ?? 0));
+    const best = scored[0];
+    const worst = scored[scored.length - 1];
+    const p = (m: number | null): number => Math.round((m ?? 0) * 100);
+    const insight = best ? `أقوى تغطية: ${best.topic} (${p(best.mastery)}%) · أضعف: ${worst.topic} (${p(worst.mastery)}%).` : "لا توجد بيانات كافية لتحديد التغطية.";
+    const balance = k > 1 ? ` مجموع التصنيف ${total}، ${diff === 0 ? "مطابق لمتوسط الفرق" : `${diff > 0 ? "+" : ""}${diff} عن متوسط الفرق (${avg})`}.` : "";
+    return { id: idx + 1, members, total, reason: `${insight}${balance}` };
   });
   return { teams, reserve };
 }

@@ -2,4 +2,16 @@
 @tailwind components;
 @tailwind utilities;
 
-body { background: radial-gradient(1200px 600px at 50% -10%, #12213d 0%, #0b1220 60%); }
+html { text-rendering: optimizeLegibility; }
+body { background: #0A101C; font-size: 15px; line-height: 1.7; color: #E8EEF7; }
+
+@layer components {
+  .card { @apply rounded-[14px] border border-line bg-ink-800 p-5; box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+  .h1 { font-size: 36px; line-height: 1.15; font-weight: 800; letter-spacing: -0.02em; }
+  .h2 { font-size: 18px; font-weight: 600; }
+  .label { font-size: 12px; font-weight: 500; color: #94A3B8; }
+  .kpi { font-size: 32px; line-height: 1; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .btn-primary { @apply rounded-[10px] border border-transparent bg-brand px-5 py-2.5 font-bold text-ink-900 disabled:opacity-50; }
+  .btn-ghost { @apply rounded-[10px] border border-line px-4 py-2.5 text-sm text-slate-300 hover:border-brand; }
+  .td { font-size: 13px; font-variant-numeric: tabular-nums; }
+}

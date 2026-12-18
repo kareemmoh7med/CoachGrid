@@ -5,7 +5,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        ink: { 950: "#070d1a", 900: "#0b1220", 800: "#111b30", 700: "#1b2a47" },
+        ink: { 900: "#0A101C", 800: "#141E33", 700: "#1A2540" }, line: "#2A3A5C",
         brand: "#34d399",
       },
     },
